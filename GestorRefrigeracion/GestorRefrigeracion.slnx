@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="GestorRefrigeracion.API/GestorRefrigeracion.API.csproj" />
+  <Project Path="GestorRefrigeracion.Datos/GestorRefrigeracion.Datos.csproj" />
+  <Project Path="GestorRefrigeracion.Modelos/GestorRefrigeracion.Modelos.csproj" />
+  <Project Path="GestorRefrigeracion.Negocio/GestorRefrigeracion.Negocio.csproj" />
+</Solution>

@@ -1,0 +1,52 @@
+@startuml
+abstract class Persona {
+ +Id: int
+ +Nombre: string
+ +Telefono: string
+ +Correo: string
+ +ObtenerTipoPersona(): string
+}
+class Cliente {
+ +Direccion: string
+ +ObtenerTipoPersona(): string
+}
+class Tecnico {
+ +Especialidad: string
+ +Disponible: bool
+ +ObtenerTipoPersona(): string
+}
+class Equipo {
+ +Id: int
+ +Marca: string
+ +Modelo: string
+ +Tipo: string
+ +NumeroSerie: string
+ +ClienteId: int
+}
+class Servicio {
+ +Id: int
+ +EquipoId: int
+ +TecnicoId: int
+ +Diagnostico: string
+ +Descripcion: string
+ +Costo: decimal
+ +Estado: string
+ +Fecha: DateTime
+ +CalcularCosto(): decimal
+ +CalcularCosto(costoMateriales: decimal): decimal
+ +CalcularCosto(costoMateriales: decimal, descuentoPorcentaje: decimal): decimal
+}
+class Visita {
+ +Id: int
+ +ServicioId: int
+ +Fecha: DateTime
+ +Observaciones: string
+ +Resultado: string
+}
+Persona <|-- Cliente
+Persona <|-- Tecnico
+Cliente "1" -- "0..*" Equipo
+Equipo "1" -- "0..*" Servicio
+Tecnico "1" -- "0..*" Servicio
+Servicio "1" -- "0..*" Visita
+@enduml

@@ -1,0 +1,16 @@
+@startuml
+left to right direction
+actor Administrador
+rectangle "Gestor de Servicios para Técnicos de Refrigeración" {
+ usecase "Gestionar clientes" as UC1
+ usecase "Gestionar técnicos" as UC2
+ usecase "Gestionar equipos" as UC3
+ usecase "Gestionar servicios" as UC4
+ usecase "Gestionar visitas" as UC5
+}
+Administrador --> UC1
+Administrador --> UC2
+Administrador --> UC3
+Administrador --> UC4
+Administrador --> UC5
+@enduml

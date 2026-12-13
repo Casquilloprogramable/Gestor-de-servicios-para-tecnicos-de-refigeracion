@@ -1,0 +1,12 @@
+@startuml
+left to right direction
+rectangle "Frontend\nReact + Vite" as UI
+rectangle "API REST\nASP.NET Core" as API
+rectangle "Capa de negocio\nServicios" as BIZ
+rectangle "Capa de datos\nRepositorios + EF Core" as DATA
+database "SQL Server" as DB
+UI --> API : HTTP / JSON
+API --> BIZ : reglas de negocio
+BIZ --> DATA : operaciones
+DATA --> DB : Entity Framework Core
+@enduml

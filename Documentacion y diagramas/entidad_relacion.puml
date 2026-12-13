@@ -1,0 +1,56 @@
+@startuml
+hide methods
+hide stereotypes
+entity Persona {
+ *Id : int <<PK>>
+ --
+ Nombre : string
+ Telefono : string
+ Correo : string
+}
+entity Cliente {
+ *Id : int <<PK, FK>>
+ --
+ Direccion : string
+}
+entity Tecnico {
+ *Id : int <<PK, FK>>
+ --
+ Especialidad : string
+ Disponible : bool
+}
+entity Equipo {
+ *Id : int <<PK>>
+ --
+ ClienteId : int <<FK>>
+ Marca : string
+ Modelo : string
+ Tipo : string
+ NumeroSerie : string
+}
+entity Servicio {
+ *Id : int <<PK>>
+ --
+ EquipoId : int <<FK>>
+ TecnicoId : int <<FK>>
+ Diagnostico : string
+ Descripcion : string
+ Costo : decimal
+ Estado : string
+ Fecha : datetime
+}
+entity Visita {
+ *Id : int <<PK>>
+ --
+ ServicioId : int <<FK>>
+ Fecha : datetime
+ Observaciones : string
+ Resultado : string
+}
+Persona ||--|| Cliente
+Persona ||--|| Tecnico
+Cliente ||--o{ Equipo
+Equipo ||--o{ Servicio
+Tecnico ||--o{ Servicio
+Servicio ||--o{ Visita
+@enduml
